@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121714">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/static/icon.png">
+  <link rel="icon" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/remote.css">
+  <script src="/static/remote.js" defer></script>
+  <title>TV Remote</title>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="identity">
+        <img src="/static/icon.png" alt="" width="42" height="42">
+        <div>
+          <h1>TV Remote</h1>
+          <p>Google TV</p>
+        </div>
+      </div>
+      <span class="status" id="status" data-state="loading" role="status">Connecting</span>
+    </header>
+
+    <section class="setup" id="setup" aria-label="TV setup" hidden>
+      <div id="setup-start">
+        <p id="setup-help">Pair this remote using the code shown on your TV.</p>
+        <button id="pair-start" class="primary" type="button">Pair TV</button>
+      </div>
+      <form id="pair-form" hidden>
+        <label for="code">Enter the six characters on your TV</label>
+        <div class="code-row">
+          <input id="code" name="code" type="text" required minlength="6" maxlength="6"
+            pattern="[0-9A-Fa-f]{6}" autocomplete="off" spellcheck="false"
+            autocapitalize="characters" placeholder="ABC123">
+          <button id="pair-finish" type="submit" class="primary">Connect</button>
+        </div>
+        <button id="pair-cancel" class="text-button" type="button">Cancel</button>
+      </form>
+    </section>
+    <p class="feedback" id="feedback" role="alert" hidden></p>
+
+    <div class="remote" aria-label="TV controls">
+      <div class="utility">
+        <button class="key power" data-action="power" type="button" disabled><span class="symbol" aria-hidden="true">⏻</span><span>Power</span></button>
+        <button class="key" data-action="input" type="button" disabled><span class="symbol" aria-hidden="true">↪︎</span><span>Input</span></button>
+        <button class="key" data-action="settings" type="button" disabled><span class="symbol" aria-hidden="true">⚙︎</span><span>Settings</span></button>
+      </div>
+
+      <div class="dpad" role="group" aria-label="Direction pad">
+        <button class="direction up" aria-label="Up" data-action="up" type="button" disabled><span class="chevron" aria-hidden="true"></span></button>
+        <button class="direction left" aria-label="Left" data-action="left" type="button" disabled><span class="chevron" aria-hidden="true"></span></button>
+        <button class="select" aria-label="OK" data-action="ok" type="button" disabled>OK</button>
+        <button class="direction right" aria-label="Right" data-action="right" type="button" disabled><span class="chevron" aria-hidden="true"></span></button>
+        <button class="direction down" aria-label="Down" data-action="down" type="button" disabled><span class="chevron" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="utility">
+        <button class="key" data-action="back" type="button" disabled><span class="symbol" aria-hidden="true">↶</span><span>Back</span></button>
+        <button class="key" data-action="home" type="button" disabled><span class="symbol" aria-hidden="true">⌂</span><span>Home</span></button>
+        <button class="key" data-action="guide" type="button" disabled><span class="symbol" aria-hidden="true">≡</span><span>Guide</span></button>
+      </div>
+
+      <div class="rockers">
+        <div class="rocker" role="group" aria-label="Volume">
+          <button data-action="volume-down" aria-label="Volume down" type="button" disabled>−</button>
+          <span>Volume</span>
+          <button data-action="volume-up" aria-label="Volume up" type="button" disabled>+</button>
+        </div>
+        <div class="rocker" role="group" aria-label="Channel">
+          <button data-action="channel-down" aria-label="Channel down" type="button" disabled>−</button>
+          <span>Channel</span>
+          <button data-action="channel-up" aria-label="Channel up" type="button" disabled>+</button>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="Sound and playback">
+        <button class="key" data-action="mute" type="button" disabled>Mute</button>
+        <button class="key media" data-action="rewind" aria-label="Rewind" type="button" disabled>‹‹</button>
+        <button class="key media" data-action="play-pause" aria-label="Play or pause" type="button" disabled><span class="play-pause" aria-hidden="true"></span></button>
+        <button class="key media" data-action="fast-forward" aria-label="Fast-forward" type="button" disabled>››</button>
+      </div>
+
+      <section class="apps" aria-labelledby="apps-title">
+        <h2 id="apps-title">Apps</h2>
+        <div class="app-buttons">
+          <button data-action="netflix" type="button" disabled>Netflix</button>
+          <button data-action="youtube" type="button" disabled>YouTube</button>
+          <button data-action="prime-video" type="button" disabled>Prime Video</button>
+          <button data-action="jellyfin" type="button" disabled>Jellyfin</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

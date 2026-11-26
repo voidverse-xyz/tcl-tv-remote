@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+/data/
+*.key
+*.pem
+paired-tv*
+/.aws/
+/.agents/
+/.codex/

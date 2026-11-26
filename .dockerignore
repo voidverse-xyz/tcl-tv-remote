@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!go.mod
+!*.go
+!static/
+!static/index.html
+!static/remote.css
+!static/remote.js
+!static/icon.png

@@ -1,0 +1,14 @@
+services:
+  tv-remote:
+    image: voidversexyz/tcl-tv-remote:04d53ad
+    init: true
+    restart: unless-stopped
+    environment:
+      TV_IP: ${TV_IP:?Set TV_IP in .env}
+      WEB_HOST: ${WEB_HOST:?Set WEB_HOST in .env}
+    ports:
+      - "${WEB_HOST}:8787:8787"
+    volumes:
+      - pairing:/data
+volumes:
+  pairing:
