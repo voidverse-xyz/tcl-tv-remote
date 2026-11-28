@@ -23,36 +23,58 @@ Each instance controls one TV. It uses the Android TV Remote Service built into 
 
 ## Quick start
 
-You’ll need a TCL Google TV, its LAN IPv4 address, and a Docker host with Compose that can reach the TV.
+Run the published Go image on a Linux AMD64 Docker host that can reach your TV. In a terminal on that host, replace both example addresses with your own, then choose **Docker Compose** or **Docker Run**.
 
-1. Open a terminal in a checkout of this project and create your local configuration:
+```sh
+export WEB_HOST=192.0.2.10  # LAN IPv4 address of the Docker host
+export TV_IP=192.0.2.20     # LAN IPv4 address of the TV
+```
 
-   ```sh
-   cp .env.example .env
-   ```
+### Docker Compose
 
-2. Edit `.env` and fill in both values. You can find each device’s address in your router’s device list.
+Save this as `compose.yaml` in your deployment directory. For future Compose commands, you can also save the two address assignments in a `.env` file alongside it.
 
-   | Variable | Value |
-   | --- | --- |
-   | `WEB_HOST` | LAN IPv4 address assigned to the Docker host |
-   | `TV_IP` | LAN IPv4 address of the TV |
+```yaml
+services:
+  tv-remote:
+    image: voidversexyz/tcl-tv-remote:ba0d822
+    init: true
+    restart: unless-stopped
+    environment:
+      WEB_HOST: ${WEB_HOST:?Set WEB_HOST}
+      TV_IP: ${TV_IP:?Set TV_IP}
+    ports:
+      - "${WEB_HOST}:8787:8787"
+    volumes:
+      - pairing:/data
 
-3. Build and start the Go remote:
+volumes:
+  pairing:
+```
 
-   ```sh
-   docker compose up -d --build
-   ```
+Start it from the directory containing `compose.yaml`:
 
-4. With the TV awake, open `http://<WEB_HOST>:8787` on your phone, substituting your Docker host’s address. Tap **Pair TV**, then enter the six-character code displayed on the TV. The status changes to **Connected** when the remote is ready.
+```sh
+docker compose up -d
+```
 
-On iPhone, open the page in Safari and use **Share → Add to Home Screen** to keep the remote beside your apps. The Docker volume at `/data` keeps the pairing identity across container restarts. Deleting that volume requires pairing again.
+### Docker Run
 
-### Existing installations
+Run this in the terminal where you set the two addresses:
 
-Keep the same Compose project name and pairing volume when upgrading. The Go service can read the existing client certificate, private key and paired TV address in `/data`.
+```sh
+docker run -d --name tv-remote --init --restart unless-stopped \
+  -e WEB_HOST -e TV_IP \
+  -p "${WEB_HOST}:8787:8787" \
+  -v tv-remote-pairing:/data \
+  voidversexyz/tcl-tv-remote:ba0d822
+```
 
-[compose.image.yaml](compose.image.yaml) still points to the previous Python release, `04d53ad`, for Linux on AMD64. Use the source build above for the Go version.
+### Pair the TV
+
+With the TV awake, open `http://<WEB_HOST>:8787` on your phone over Wi-Fi, using the Docker host’s address. Tap **Pair TV** and enter the six-character code shown on the TV. On iPhone, use **Share → Add to Home Screen** in Safari to keep the remote beside your apps.
+
+Pairing survives container restarts in the volume mounted at `/data`. When upgrading, reuse that volume. For an existing Compose installation, keep the same project name so Compose finds the original volume.
 
 ## Troubleshooting
 
