@@ -26,7 +26,13 @@ var buttons = map[string]uint64{
 	"channel-up": 166, "channel-down": 167,
 	"play-pause": 85, "rewind": 89, "fast-forward": 90,
 }
-var apps = map[string]string{"netflix": "com.netflix.ninja", "youtube": "com.google.android.youtube.tv", "prime-video": "com.amazon.amazonvideo.livingroom", "jellyfin": "org.jellyfin.androidtv"}
+var apps = map[string]string{
+	"netflix":     "com.netflix.ninja",
+	"youtube":     "com.google.android.youtube.tv",
+	"prime-video": "com.amazon.amazonvideo.livingroom",
+	"jellyfin":    "org.jellyfin.androidtv",
+	"apple-tv":    "com.apple.atve.androidtv.appletv",
+}
 
 type tv struct {
 	sync.Mutex

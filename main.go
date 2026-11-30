@@ -120,6 +120,8 @@ func (t *tv) handler(host, port string) http.Handler {
 			w.Header().Set("Content-Type", "text/css")
 		case strings.HasSuffix(path, ".html"):
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		case strings.HasSuffix(path, ".svg"):
+			w.Header().Set("Content-Type", "image/svg+xml")
 		case strings.HasSuffix(path, ".png"):
 			w.Header().Set("Content-Type", "image/png")
 		}

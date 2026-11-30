@@ -9,7 +9,7 @@ Pair once using the code on your TV. Browse with the direction pad, change the v
 
 [Docker Hub](https://hub.docker.com/r/voidversexyz/tcl-tv-remote) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [GPL-3.0](LICENSE)
 
-<img src="assets/remote.png" width="310" alt="Mobile remote with a direction pad, volume and playback controls, and four app shortcuts" />
+<img src="assets/remote.png" width="310" alt="Mobile remote with a direction pad, volume and playback controls, and five app shortcuts" />
 
 </div>
 
@@ -17,7 +17,7 @@ Pair once using the code on your TV. Browse with the direction pad, change the v
 
 - **Navigation** — direction pad, OK, Home, Back, settings, input and guide.
 - **Playback** — play/pause, rewind, fast-forward, channel, volume, mute and power.
-- **App shortcuts** — Netflix, YouTube, Prime Video and Jellyfin. Install the corresponding apps on the TV first.
+- **App shortcuts** — Netflix, YouTube, Prime Video, Apple TV and Jellyfin. Install the corresponding apps on the TV first.
 
 Each instance controls one TV. It uses the Android TV Remote Service built into compatible Google TVs. You can leave Developer Options and USB debugging off. Button behavior depends on the TV and the active app. Voice input is outside the current feature set.
 
@@ -90,3 +90,5 @@ Pairing survives container restarts in the volume mounted at `/data`. When upgra
 ## Implementation and license
 
 The source build uses Go’s standard library for HTTP, TLS and pairing identities. The Android TV pairing and control protocols are implemented in this repository. The final image contains a static executable with the web UI embedded. TCL TV Remote is licensed under the [GNU General Public License v3.0](LICENSE).
+
+App logos are sourced from [Simple Icons v11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0/icons).
